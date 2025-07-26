@@ -8,13 +8,11 @@ import {
   TextInput,
   Alert,
   Switch,
-  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { User, Settings, Bell, Shield, Target, Calendar, DollarSign, CreditCard as Edit2, Save, Trash2 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { DataManager } from '@/utils/DataManager';
-import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface UserProfile {
   name: string;
@@ -105,7 +103,7 @@ export default function ProfileScreen() {
   const removeGoal = (index: number) => {
     setProfile({
       ...profile,
-      goals: profile.goals.filter((_, i) => i !== index),
+      goals: profile.goals.filter((_goal: string, i: number) => i !== index),
     });
   };
 
@@ -161,7 +159,7 @@ export default function ProfileScreen() {
   const moneySaved = calculateMoneySaved();
 
   return (
-    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
+    <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <LinearGradient
@@ -262,7 +260,7 @@ export default function ProfileScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>เป้าหมายส่วนตัว</Text>
           
-          {profile.goals.map((goal, index) => (
+          {profile.goals.map((goal: string, index: number) => (
             <View key={index} style={styles.goalItem}>
               <Target size={20} color="#4CAF50" />
               <Text style={styles.goalText}>{goal}</Text>

@@ -7,13 +7,11 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-  Modal, // Added Modal import
-  type ViewStyle, // Added ViewStyle import
+  Modal,
 } from 'react-native';
-import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Plus, TrendingUp, Calendar, Target, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle, ChartBar as BarChart3 } from 'lucide-react-native';
 import { DataManager } from '@/utils/DataManager';
-import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface Craving {
   id: string;
@@ -112,12 +110,12 @@ export default function TrackerScreen() {
   const getWeeklyStats = () => {
     const now = new Date();
     const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const weekCravings = cravings.filter(c => new Date(c.timestamp) >= weekAgo);
+    const weekCravings = cravings.filter((c: Craving) => new Date(c.timestamp) >= weekAgo);
     
     return {
       total: weekCravings.length,
       average: weekCravings.length > 0 
-        ? (weekCravings.reduce((sum, c) => sum + c.intensity, 0) / weekCravings.length).toFixed(1)
+        ? (weekCravings.reduce((sum: number, c: Craving) => sum + c.intensity, 0) / weekCravings.length).toFixed(1)
         : 0,
     };
   };
@@ -125,7 +123,7 @@ export default function TrackerScreen() {
   const weeklyStats = getWeeklyStats();
 
   return (
-    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
+    <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -173,7 +171,7 @@ export default function TrackerScreen() {
               <Text style={styles.emptyStateSubtext}>เก่งมาก! ทำต่อไปแบบนี้</Text>
             </View>
           ) : (
-            cravings.slice(0, 10).map((craving) => (
+            cravings.slice(0, 10).map((craving: Craving) => (
               <View key={craving.id} style={styles.cravingCard}>
                 <View style={styles.cravingHeader}>
                   <View style={styles.cravingInfo}>
@@ -228,7 +226,7 @@ export default function TrackerScreen() {
         animationType="slide"
         presentationStyle="pageSheet"
       >
-        <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
+        <SafeAreaView style={styles.modalContainer}>
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => setShowCravingModal(false)}>
               <Text style={styles.modalCancel}>ยกเลิก</Text>

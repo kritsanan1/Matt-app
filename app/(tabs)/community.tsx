@@ -7,10 +7,9 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-  Modal, // Added Modal import
-  type ViewStyle, // Added ViewStyle import
+  Modal,
 } from 'react-native';
-import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   MessageCircle, 
   Users, 
@@ -20,7 +19,6 @@ import {
   Star,
   Clock
 } from 'lucide-react-native';
-import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface Message {
   id: string;
@@ -118,7 +116,7 @@ export default function CommunityScreen() {
   };
 
   const handleLikeMessage = (messageId: string) => {
-    setMessages(messages.map(msg => 
+    setMessages(messages.map((msg: Message) => 
       msg.id === messageId 
         ? { ...msg, likes: msg.likes + 1 }
         : msg
@@ -143,7 +141,7 @@ export default function CommunityScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
+    <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -162,7 +160,7 @@ export default function CommunityScreen() {
         {/* Support Groups */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>กลุ่มสนับสนุน</Text>
-          {supportGroups.map((group) => (
+          {supportGroups.map((group: SupportGroup) => (
             <TouchableOpacity key={group.id} style={styles.groupCard}>
               <View style={styles.groupHeader}>
                 <View style={styles.groupInfo}>
@@ -213,7 +211,7 @@ export default function CommunityScreen() {
             </TouchableOpacity>
           </View>
 
-          {messages.map((message) => (
+          {messages.map((message: Message) => (
             <View key={message.id} style={styles.messageCard}>
               <View style={styles.messageHeader}>
                 <Text style={styles.messageAuthor}>{message.author}</Text>
@@ -261,7 +259,7 @@ export default function CommunityScreen() {
         animationType="slide"
         presentationStyle="pageSheet"
       >
-        <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
+        <SafeAreaView style={styles.modalContainer}>
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => setShowPostModal(false)}>
               <Text style={styles.modalCancel}>ยกเลิก</Text>

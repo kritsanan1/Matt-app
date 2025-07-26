@@ -8,11 +8,9 @@ import {
   Linking,
   Alert,
   Modal, // Added Modal import
-  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Phone, MapPin, BookOpen, Headphones as HeadphonesIcon, Heart, Users, Clock, ExternalLink, Play } from 'lucide-react-native';
-import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface Resource {
   id: string;
@@ -233,7 +231,7 @@ export default function ResourcesScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
+    <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -334,7 +332,7 @@ export default function ResourcesScreen() {
           animationType="slide"
           presentationStyle="pageSheet"
         >
-          <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
+          <SafeAreaView style={styles.modalContainer}>
             <View style={styles.modalHeader}>
               <TouchableOpacity onPress={() => setSelectedResource(null)}>
                 <Text style={styles.modalClose}>ปิด</Text>
@@ -357,7 +355,7 @@ export default function ResourcesScreen() {
           animationType="slide"
           presentationStyle="pageSheet"
         >
-          <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
+          <SafeAreaView style={styles.modalContainer}>
             <View style={styles.modalHeader}>
               <TouchableOpacity onPress={() => setActiveExercise(null)}>
                 <Text style={styles.modalClose}>ปิด</Text>
@@ -376,7 +374,7 @@ export default function ResourcesScreen() {
               
               <View style={styles.instructionsContainer}>
                 <Text style={styles.instructionsTitle}>ขั้นตอนการปฏิบัติ:</Text>
-                {activeExercise.instructions.map((instruction, index) => (
+                {activeExercise.instructions.map((instruction: string, index: number) => (
                   <Text key={index} style={styles.instructionStep}>
                     {index + 1}. {instruction}
                   </Text>
