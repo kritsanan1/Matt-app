@@ -8,8 +8,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
-    shouldShowBanner: true, // Ensure this is present
-    shouldShowList: true,   // Ensure this is present
+    shouldShowBanner: true, // Added missing property
+    shouldShowList: true,   // Added missing property
   }),
 });
 
@@ -110,11 +110,11 @@ class NotificationManagerClass {
             data: { type: 'daily_motivation' },
           },
           trigger: {
-            type: 'calendar', // Ensure this is present
+            type: 'calendar', // Added missing property
             hour: 9, // 9 AM
             minute: 0,
             repeats: true,
-          } as Notifications.CalendarTriggerInput, // Explicitly cast to CalendarTriggerInput
+          } as Notifications.CalendarTriggerInput,
         });
       }
 
@@ -161,11 +161,11 @@ class NotificationManagerClass {
             data: { type: 'craving_reminder' },
           },
           trigger: {
-            type: 'calendar', // Ensure this is present
+            type: 'calendar', // Added missing property
             hour: time.hour,
             minute: time.minute,
             repeats: true,
-          } as Notifications.CalendarTriggerInput, // Explicitly cast to CalendarTriggerInput
+          } as Notifications.CalendarTriggerInput,
         });
       }
 
