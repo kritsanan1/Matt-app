@@ -8,8 +8,8 @@ import {
   TextInput,
   Alert,
   Switch,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { User, Settings, Bell, Shield, Target, Calendar, DollarSign, CreditCard as Edit2, Save, Trash2 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { DataManager } from '@/utils/DataManager';

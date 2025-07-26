@@ -8,8 +8,8 @@ import {
   Linking,
   Alert,
   Modal,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Phone, MapPin, BookOpen, Headphones as HeadphonesIcon, Heart, Users, Clock, ExternalLink, Play } from 'lucide-react-native';
 
 interface Resource {

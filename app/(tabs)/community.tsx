@@ -8,8 +8,8 @@ import {
   TextInput,
   Alert,
   Modal,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   MessageCircle, 
   Users, 

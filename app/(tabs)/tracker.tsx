@@ -8,8 +8,8 @@ import {
   TextInput,
   Alert,
   Modal,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Plus, TrendingUp, Calendar, Target, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle, ChartBar as BarChart3 } from 'lucide-react-native';
 import { DataManager } from '@/utils/DataManager';
 

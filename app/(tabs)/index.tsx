@@ -6,8 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  SafeAreaView,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { 
   Calendar, 
@@ -19,10 +19,11 @@ import {
   MessageCircle,
   BookOpen
 } from 'lucide-react-native';
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { DataManager, Craving } from '@/utils/DataManager'; // Import Craving interface
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [soberDays, setSoberDays] = useState(0);
   const [moneySaved, setMoneySaved] = useState(0);
   const [userGoals, setUserGoals] = useState<string[]>([]); // Corrected type to string[]
