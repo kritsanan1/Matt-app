@@ -4,10 +4,12 @@ import { DataManager } from './DataManager';
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({
+  handleNotification: async (notification: Notifications.Notification) => ({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
+    shouldShowBanner: true, // Added missing property
+    shouldShowList: true,   // Added missing property
   }),
 });
 
@@ -108,6 +110,7 @@ class NotificationManagerClass {
             data: { type: 'daily_motivation' },
           },
           trigger: {
+            type: 'calendar', // Added missing property
             hour: 9, // 9 AM
             minute: 0,
             repeats: true,
@@ -158,6 +161,7 @@ class NotificationManagerClass {
             data: { type: 'craving_reminder' },
           },
           trigger: {
+            type: 'calendar', // Added missing property
             hour: time.hour,
             minute: time.minute,
             repeats: true,

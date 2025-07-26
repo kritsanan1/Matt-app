@@ -6,8 +6,9 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { 
   Calendar, 
@@ -20,13 +21,14 @@ import {
   BookOpen
 } from 'lucide-react-native';
 import { router } from 'expo-router';
-import { DataManager } from '@/utils/DataManager';
+import { DataManager, Craving } from '@/utils/DataManager'; // Imported Craving type
+import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 export default function HomeScreen() {
   const [soberDays, setSoberDays] = useState(0);
   const [moneySaved, setMoneySaved] = useState(0);
-  const [userGoals, setUserGoals] = useState([]);
-  const [lastCraving, setLastCraving] = useState(null);
+  const [userGoals, setUserGoals] = useState<string[]>([]); // Explicitly typed as string[]
+  const [lastCraving, setLastCraving] = useState<Craving | null>(null); // Explicitly typed as Craving | null
 
   useEffect(() => {
     loadUserData();
@@ -91,7 +93,7 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <LinearGradient

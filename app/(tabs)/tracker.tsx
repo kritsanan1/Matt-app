@@ -7,11 +7,13 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-  Modal,
+  Modal, // Added Modal import
+  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
 import { Plus, TrendingUp, Calendar, Target, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle, ChartBar as BarChart3 } from 'lucide-react-native';
 import { DataManager } from '@/utils/DataManager';
+import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface Craving {
   id: string;
@@ -123,7 +125,7 @@ export default function TrackerScreen() {
   const weeklyStats = getWeeklyStats();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -226,7 +228,7 @@ export default function TrackerScreen() {
         animationType="slide"
         presentationStyle="pageSheet"
       >
-        <SafeAreaView style={styles.modalContainer}>
+        <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => setShowCravingModal(false)}>
               <Text style={styles.modalCancel}>ยกเลิก</Text>
@@ -268,7 +270,7 @@ export default function TrackerScreen() {
                 style={styles.textInput}
                 placeholder="เช่น เครียดจากงาน, เห็นเพื่อนดื่ม, เหงา"
                 value={newCraving.trigger}
-                onChangeText={(text) => setNewCraving({ ...newCraving, trigger: text })}
+                onChangeText={(text: string) => setNewCraving({ ...newCraving, trigger: text })}
                 multiline
               />
             </View>
@@ -279,7 +281,7 @@ export default function TrackerScreen() {
                 style={styles.textInput}
                 placeholder="เช่น หายใจลึก, โทรหาเพื่อน, ออกกำลังกาย"
                 value={newCraving.actionTaken}
-                onChangeText={(text) => setNewCraving({ ...newCraving, actionTaken: text })}
+                onChangeText={(text: string) => setNewCraving({ ...newCraving, actionTaken: text })}
                 multiline
               />
             </View>
@@ -290,7 +292,7 @@ export default function TrackerScreen() {
                 style={styles.textInput}
                 placeholder="ความรู้สึก, สถานการณ์ที่เกิดขึ้น"
                 value={newCraving.notes}
-                onChangeText={(text) => setNewCraving({ ...newCraving, notes: text })}
+                onChangeText={(text: string) => setNewCraving({ ...newCraving, notes: text })}
                 multiline
                 numberOfLines={3}
               />

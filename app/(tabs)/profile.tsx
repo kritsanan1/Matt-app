@@ -8,11 +8,13 @@ import {
   TextInput,
   Alert,
   Switch,
+  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
 import { User, Settings, Bell, Shield, Target, Calendar, DollarSign, CreditCard as Edit2, Save, Trash2 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { DataManager } from '@/utils/DataManager';
+import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface UserProfile {
   name: string;
@@ -159,7 +161,7 @@ export default function ProfileScreen() {
   const moneySaved = calculateMoneySaved();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <LinearGradient
@@ -216,7 +218,7 @@ export default function ProfileScreen() {
             <TextInput
               style={[styles.textInput, !isEditing && styles.disabledInput]}
               value={profile.name}
-              onChangeText={(text) => setProfile({ ...profile, name: text })}
+              onChangeText={(text: string) => setProfile({ ...profile, name: text })}
               placeholder="ระบุชื่อของคุณ"
               editable={isEditing}
             />
@@ -227,7 +229,7 @@ export default function ProfileScreen() {
             <TextInput
               style={[styles.textInput, !isEditing && styles.disabledInput]}
               value={profile.soberStartDate}
-              onChangeText={(text) => setProfile({ ...profile, soberStartDate: text })}
+              onChangeText={(text: string) => setProfile({ ...profile, soberStartDate: text })}
               placeholder="YYYY-MM-DD"
               editable={isEditing}
             />
@@ -238,7 +240,7 @@ export default function ProfileScreen() {
             <TextInput
               style={[styles.textInput, !isEditing && styles.disabledInput]}
               value={profile.dailyExpense.toString()}
-              onChangeText={(text) => setProfile({ 
+              onChangeText={(text: string) => setProfile({ 
                 ...profile, 
                 dailyExpense: parseInt(text) || 0 
               })}
@@ -299,7 +301,7 @@ export default function ProfileScreen() {
             </View>
             <Switch
               value={profile.notifications.dailyMotivation}
-              onValueChange={(value) => setProfile({
+              onValueChange={(value: boolean) => setProfile({
                 ...profile,
                 notifications: { ...profile.notifications, dailyMotivation: value }
               })}
@@ -315,7 +317,7 @@ export default function ProfileScreen() {
             </View>
             <Switch
               value={profile.notifications.cravingReminders}
-              onValueChange={(value) => setProfile({
+              onValueChange={(value: boolean) => setProfile({
                 ...profile,
                 notifications: { ...profile.notifications, cravingReminders: value }
               })}
@@ -331,7 +333,7 @@ export default function ProfileScreen() {
             </View>
             <Switch
               value={profile.notifications.milestoneAlerts}
-              onValueChange={(value) => setProfile({
+              onValueChange={(value: boolean) => setProfile({
                 ...profile,
                 notifications: { ...profile.notifications, milestoneAlerts: value }
               })}
@@ -352,7 +354,7 @@ export default function ProfileScreen() {
             </View>
             <Switch
               value={profile.privacy.anonymousMode}
-              onValueChange={(value) => setProfile({
+              onValueChange={(value: boolean) => setProfile({
                 ...profile,
                 privacy: { ...profile.privacy, anonymousMode: value }
               })}
@@ -368,7 +370,7 @@ export default function ProfileScreen() {
             </View>
             <Switch
               value={profile.privacy.dataSharing}
-              onValueChange={(value) => setProfile({
+              onValueChange={(value: boolean) => setProfile({
                 ...profile,
                 privacy: { ...profile.privacy, dataSharing: value }
               })}

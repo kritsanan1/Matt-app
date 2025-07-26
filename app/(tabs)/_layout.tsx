@@ -25,7 +25,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'หน้าหลัก',
-          tabBarIcon: ({ size, color }) => (
+          tabBarIcon: ({ size, color }: { size: number; color: string }) => (
             <Home size={size} color={color} />
           ),
         }}
@@ -34,7 +34,7 @@ export default function TabLayout() {
         name="tracker"
         options={{
           title: 'ติดตาม',
-          tabBarIcon: ({ size, color }) => (
+          tabBarIcon: ({ size, color }: { size: number; color: string }) => (
             <BarChart3 size={size} color={color} />
           ),
         }}
@@ -43,7 +43,7 @@ export default function TabLayout() {
         name="community"
         options={{
           title: 'ชุมชน',
-          tabBarIcon: ({ size, color }) => (
+          tabBarIcon: ({ size, color }: { size: number; color: string }) => (
             <MessageCircle size={size} color={color} />
           ),
         }}
@@ -52,7 +52,7 @@ export default function TabLayout() {
         name="resources"
         options={{
           title: 'ทรัพยากร',
-          tabBarIcon: ({ size, color }) => (
+          tabBarIcon: ({ size, color }: { size: number; color: string }) => (
             <BookOpen size={size} color={color} />
           ),
         }}
@@ -61,7 +61,7 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'โปรไฟล์',
-          tabBarIcon: ({ size, color }) => (
+          tabBarIcon: ({ size, color }: { size: number; color: string }) => (
             <User size={size} color={color} />
           ),
         }}

@@ -1,5 +1,7 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import { type StyleProp } from 'react-native';
 
 export default function NotFoundScreen() {
   return (
@@ -24,7 +26,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 20,
-    fontWeight: 600,
+    fontWeight: '600',
   },
   link: {
     marginTop: 15,

@@ -7,9 +7,10 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-  Modal,
+  Modal, // Added Modal import
+  type ViewStyle, // Added ViewStyle import
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type NativeSafeAreaViewProps } from 'react-native-safe-area-context';
 import { 
   MessageCircle, 
   Users, 
@@ -19,6 +20,7 @@ import {
   Star,
   Clock
 } from 'lucide-react-native';
+import { type StyleProp } from 'react-native'; // Added StyleProp import
 
 interface Message {
   id: string;
@@ -141,7 +143,7 @@ export default function CommunityScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container as StyleProp<ViewStyle>}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -259,7 +261,7 @@ export default function CommunityScreen() {
         animationType="slide"
         presentationStyle="pageSheet"
       >
-        <SafeAreaView style={styles.modalContainer}>
+        <SafeAreaView style={styles.modalContainer as StyleProp<ViewStyle>}>
           <View style={styles.modalHeader}>
             <TouchableOpacity onPress={() => setShowPostModal(false)}>
               <Text style={styles.modalCancel}>ยกเลิก</Text>
