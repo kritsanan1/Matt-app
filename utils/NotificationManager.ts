@@ -8,8 +8,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
-    shouldShowBanner: true, // Added for NotificationBehavior
-    shouldShowList: true,   // Added for NotificationBehavior
+    shouldShowBanner: true, // Ensure this is present
+    shouldShowList: true,   // Ensure this is present
   }),
 });
 
@@ -110,7 +110,7 @@ class NotificationManagerClass {
             data: { type: 'daily_motivation' },
           },
           trigger: {
-            type: 'calendar',
+            type: 'calendar', // Ensure this is present
             hour: 9, // 9 AM
             minute: 0,
             repeats: true,
@@ -161,7 +161,7 @@ class NotificationManagerClass {
             data: { type: 'craving_reminder' },
           },
           trigger: {
-            type: 'calendar',
+            type: 'calendar', // Ensure this is present
             hour: time.hour,
             minute: time.minute,
             repeats: true,
